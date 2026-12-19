@@ -264,6 +264,7 @@ body.nop #empty{display:grid}
 .ealt{margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
 .ehd{display:block;font-weight:700;margin-bottom:10px}
 .est{font-size:13px;color:var(--mute);margin:10px 0 0!important}
+.lnk{min-height:0;padding:0;color:var(--acc);text-decoration:underline;font-size:13px;background:none!important;box-shadow:none!important}
 body.nop #mnav{display:none!important}
 #empty h1{font:700 clamp(34px,5.5vw,52px)/1.08 "Gowun Batang",serif;margin:0 0 14px}
 #empty p{color:var(--mute);margin:0 0 26px;font-size:16px}
@@ -295,16 +296,12 @@ body.comp #compX,body.comp #compC{display:block}
       <h1>새 원고를 시작해 볼까요</h1>
       <p>작품 하나가 책 한 권이에요. 원고·자료·휴지통이 기본으로 들어 있고, 폴더와 문서는 마음대로 늘리고 옮길 수 있어요.</p>
       <form id="firstF">
-        <div class="tpl">
-          <label><input type="radio" name="tpl" value="novel" checked><b>소설</b><small>원고 › 1장 › 장면 1, 자료에 인물·장소 폴더와 인물 카드 양식</small></label>
-          <label><input type="radio" name="tpl" value="blank"><b>빈 작품</b><small>원고 폴더에 빈 문서 하나만</small></label>
-        </div>
         <div class="nrow"><input id="firstT" placeholder="작품 제목" aria-label="작품 제목"><button class="btn">만들기</button></div>
+        <p class="est">1장 › 장면 1, 인물·장소 폴더가 미리 들어 있어요. <button type="button" class="lnk" id="eBlank">빈 작품으로 만들기</button></p>
       </form>
-      <div class="ealt">
-        <span class="ehd">이미 쓰던 원고가 있나요?</span>
-        <div class="row2"><button class="gh" id="eGh" type="button">GitHub 연결 · 다른 기기 원고 불러오기</button><button class="gh" id="eImp" type="button">백업 파일 불러오기</button></div>
-        <p class="est" id="eSt"></p>
+      <div class="ealt" id="eAlt" hidden>
+        <p class="est" id="eSt" style="margin-top:0!important"></p>
+        <button class="gh" id="eGh" type="button">이 기기 GitHub 연결하기 (처음 한 번만)</button>
       </div>
     </div>
   </div>
@@ -392,14 +389,11 @@ body.comp #compX,body.comp #compC{display:block}
 
 <div class="modal" id="libM" role="dialog" aria-label="서재"><div class="mc">
   <h2>서재 <button data-x aria-label="닫기">✕</button></h2>
-  <p class="sub">표지를 누르면 그 프로젝트를 엽니다.</p>
+  <p class="sub">표지를 누르면 그 작품을 열어요.</p>
   <div class="projs" id="projs"></div>
   <form id="newF">
-    <div class="tpl">
-      <label><input type="radio" name="tpl2" value="novel" checked><b>소설</b><small>원고 › 1장 › 장면 1, 인물·장소 폴더</small></label>
-      <label><input type="radio" name="tpl2" value="blank"><b>빈 프로젝트</b><small>빈 문서 하나</small></label>
-    </div>
-    <div class="nrow"><input id="newT" placeholder="새 작품 제목" aria-label="새 작품 제목"><button class="btn">새 프로젝트</button></div>
+    <div class="nrow"><input id="newT" placeholder="새 작품 제목" aria-label="새 작품 제목"><button class="btn">새 작품</button></div>
+    <p class="est">1장 › 장면 1, 인물·장소 폴더가 미리 들어 있어요. <button type="button" class="lnk" id="nBlank">빈 작품으로 만들기</button></p>
   </form>
 </div></div>
 
@@ -1135,8 +1129,9 @@ $('#projs').onclick=e=>{
     let done=false;const fin=()=>{if(done)return;done=true;p.title=i.value.trim()||p.title;touch('projects',p);renderLib();renderTop()};i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();fin()}};i.onblur=fin}
   if(d.del)arm(t,'d'+d.del,'한 번 더 누르면 삭제',()=>{const p=S.projects.find(x=>x.id===d.del);p.deleted=true;touch('projects',p);S.nodes.filter(n=>n.pid===p.id&&!n.deleted).forEach(n=>{n.deleted=true;touch('nodes',n)});if(S.cur.p===p.id)S.cur={p:null,n:null};renderLib();renderAll()});
 };
-$('#newF').onsubmit=e=>{e.preventDefault();newProject($('#newT').value,$('input[name=tpl2]:checked').value);$('#newT').value='';$('#libM').classList.remove('open')};
-$('#firstF').onsubmit=e=>{e.preventDefault();newProject($('#firstT').value,$('input[name=tpl]:checked').value);$('#firstT').value=''};
+$('#newF').onsubmit=e=>{e.preventDefault();newProject($('#newT').value,'novel');$('#newT').value='';$('#libM').classList.remove('open')};
+$('#nBlank').onclick=()=>{newProject($('#newT').value,'blank');$('#newT').value='';$('#libM').classList.remove('open')};
+$('#firstF').onsubmit=e=>{e.preventDefault();newProject($('#firstT').value,'novel');$('#firstT').value=''};
 
 /* ---------- compile ---------- */
 function compile(){
@@ -1338,9 +1333,12 @@ function remoteRefresh(c,changed){
 
 
 /* ---------- start screen ---------- */
-function renderEmpty(){const e=$('#eSt');if(!e)return;e.textContent=ghOn()?(GS.err?'GitHub 연결에 문제가 있어요: '+GS.err:'GitHub에 연결돼 있어요. 다른 기기에서 만든 작품이 있으면 잠시 뒤 자동으로 나타나요.'):'GitHub에 연결하면 맥과 폰에서 같은 원고를 이어서 쓸 수 있어요.'}
+function renderEmpty(){const a=$('#eAlt'),e=$('#eSt'),b=$('#eGh');if(!a)return;
+  if(!ghOn()){a.hidden=false;b.hidden=false;e.textContent='다른 기기에서 쓰던 원고가 있으면, 이 기기를 GitHub에 한 번만 연결하세요. 그다음부터는 알아서 불러오고 저장돼요.'}
+  else if(GS.err){a.hidden=false;b.hidden=false;b.textContent='GitHub 연결 다시 확인하기';e.textContent='GitHub 연결에 문제가 있어요: '+GS.err}
+  else{a.hidden=true}}
 $('#eGh').onclick=()=>{$('#setB').click();setTimeout(()=>{const g=$('#ghS');g&&g.scrollIntoView({block:'start'});const o=$('#ghO');o&&!o.value&&o.focus()},50)};
-$('#eImp').onclick=()=>{$('#setB').click();setTimeout(()=>$('#imp').click(),50)};
+$('#eBlank').onclick=()=>{newProject($('#firstT').value,'blank');$('#firstT').value=''};
 
 /* ---------- start ---------- */
 applyUI();measure();if(!S.ui.mv)S.ui.mv=mob()&&!P()?'main':'main';document.body.classList.toggle('mv-binder',S.ui.mv==='binder'&&mob());renderAll();
