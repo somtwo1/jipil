@@ -424,10 +424,17 @@ body.comp #compX,body.comp #compC{display:block}
 .plot{max-width:1100px}
 .pbody{padding:8px 6px;display:flex;flex-direction:column;gap:12px}
 .plot textarea{font:14.5px/1.6 "Gowun Batang",serif!important;min-height:44px;overflow:hidden}
-.pflow{display:grid;grid-template-columns:1fr 18px 1fr 18px 1fr 18px 1fr;align-items:stretch;gap:4px}
+.pflow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;gap:10px}
 .pst{display:flex;flex-direction:column;gap:5px;background:#c0c0c0;box-shadow:var(--o);padding:6px}
 .psh{display:flex;align-items:center;gap:6px;font-weight:800;font-size:13px;background:linear-gradient(90deg,#000080,#1084d0);color:#fff;padding:3px 6px}
-.psh b{background:#fff;color:#000080;min-width:18px;text-align:center;font-size:11px}
+.psh b{background:#fff;color:#000080;min-width:18px;text-align:center;font-size:11px;flex:none}
+.psh .psn{flex:1;min-width:0;background:transparent!important;box-shadow:none!important;color:#fff!important;font:800 13px "Nanum Gothic"!important;padding:0 2px!important}
+.psh .psn::placeholder{color:#ffffffaa}
+.psh .psn:focus{background:#ffffff22!important;outline:1px dotted #fff}
+.psx0{flex:none;width:16px;height:14px;min-height:0!important;padding:0!important;font:700 10px/1 sans-serif;color:#000;background:#c0c0c0;box-shadow:var(--o);border:0;border-radius:0}
+.padd{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:170px;border:0;border-radius:0;background:#c0c0c0;box-shadow:inset 1px 1px #808080,inset -1px -1px #fff;color:#000080;font:13px "Nanum Gothic";outline:1px dashed #808080;outline-offset:-6px}
+.padd span{font-size:26px;line-height:1}
+.padd:hover{background:#d4d4d4}
 .pst input{font-size:12.5px!important}
 .psx{min-height:110px!important}
 .parr{display:grid;place-items:center;color:#000080;font-size:12px}
@@ -437,12 +444,12 @@ body.comp #compX,body.comp #compC{display:block}
 .pev.dn input[data-ek=t]{text-decoration:line-through;color:#606060!important}
 .rsb{flex-wrap:wrap;gap:6px!important}
 .rsb span{flex:none!important}
-@media(max-width:760px){.pflow{grid-template-columns:1fr}.parr{transform:rotate(90deg);height:16px}.pev{grid-template-columns:20px minmax(0,1fr) 64px}.pev .wbtn{grid-column:2/4;justify-self:end}}
+@media(max-width:760px){.pflow{grid-template-columns:1fr}.padd{min-height:60px;flex-direction:row}.pev{grid-template-columns:20px minmax(0,1fr) 64px}.pev .wbtn{grid-column:2/4;justify-self:end}}
 /* ---- win98 pixel cursors ---- */
-body[data-skin=win],body[data-skin=win] #home,body.nop #empty{cursor:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABmJLR0QA/wD/AP+gvaeTAAAAhklEQVRYhe3W4QqAMAhGUR29/yvbj1XYtFbRPiO8EMQIPAlBRB9JogaXaMQGEJEQhN5ACKK0B2iEAaARLgCJOASgEKcABKILGI24BBiJmHoPMLOxEJE5fJq7AWcoN9drGYAzfGg7wDKc622FwL4CNRya3kA7HLKFFQB/8ztJ5B9TlmVZ9v9m7g8xFCm0NBsAAAAASUVORK5CYII=) 1 1,default}
-body[data-skin=win] :is(button,a[href],[role=tab],select,summary,label:has(input[type=checkbox]),.row,.card,[data-goep],[data-stat],.dki,.hpj,.tw),body[data-skin=win] #home :is(button,a){cursor:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABmJLR0QA/wD/AP+gvaeTAAAApklEQVRYhe2UwQ7AIAhDddn//3J30U2doqKoB5os4bCkj4IYQwvuE9NFmQOvtxgEBeAppLzbAKSlANsB7o5/w220swCaEvAvAYCvMetGsEeQgVkLkMJwIVIAdjdciBAAhTo0+NWjihII5tqsUZjsDkjf/xKAtfZ73qsgtl/C3EUDp3uXXveF3J5ADiDaBWlRTs2j4MZvThhBjbqawkj35oQEVCqV6gFih0v3fhAbLgAAAABJRU5ErkJggg==) 7 1,pointer}
-body[data-skin=win] :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),textarea,[contenteditable=true]){cursor:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABmJLR0QA/wD/AP+gvaeTAAAAXklEQVRYhe2VMQ7AMAgD7ar//7KzFFQRZSQZ4ttgOQskAA5DAJCkbJCsdXsAACmUhOJsDfCGNG3kVG/jG73+K+jm2SVyAAdwAAdYEad4unzRu/IZ1Xfc6TfGGGPMeQaGCS4VFGldmwAAAABJRU5ErkJggg==) 4 9,text}
-body[data-skin=win] :is(button:disabled,[aria-disabled=true]){cursor:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABmJLR0QA/wD/AP+gvaeTAAAAhklEQVRYhe3W4QqAMAhGUR29/yvbj1XYtFbRPiO8EMQIPAlBRB9JogaXaMQGEJEQhN5ACKK0B2iEAaARLgCJOASgEKcABKILGI24BBiJmHoPMLOxEJE5fJq7AWcoN9drGYAzfGg7wDKc622FwL4CNRya3kA7HLKFFQB/8ztJ5B9TlmVZ9v9m7g8xFCm0NBsAAAAASUVORK5CYII=) 1 1,default}
+body[data-skin=win],body[data-skin=win] #home,body.nop #empty,body[data-skin=win] .modal{cursor:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAABmJLR0QA/wD/AP+gvaeTAAAA7UlEQVR4nO2a0QqDMAxF07H//+XuYWvItk67WtAk54BwH9Ig5JgHVQSgUV9XKm5n38DZFJM/p18kARhgchURqfUpQimlVxMODDD5zQAtCG4CBpjcNUALg5qAASZvGqAHgpmAASYPGaAHg5iAASb/ZYA2cG4CBpg8ZYA2cmoCBph8yABt6MwEDDB5iQHa2IkJ6Q24H21gJv2LptQlTcCA0cI26Y0dcckJ74EBewUDz7hr0hsw810g1Nvj9AZ87QCvk5wlvQG9r8Ojkw+xC9IbYHeAi4mtJr0BK6bu+s+S9AYAAAAAAAAAAAAAAEAeHqiPOVLViyUFAAAAAElFTkSuQmCC) 2 2,default}
+body[data-skin=win] :is(button,a[href],[role=tab],select,summary,label:has(input[type=checkbox]),.row,.card,[data-goep],[data-stat],.dki,.hpj,.tw,.xi),body[data-skin=win] #home :is(button,a){cursor:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAABmJLR0QA/wD/AP+gvaeTAAABHElEQVR4nO2Z2w6DIBBEoen///L2oaUxKgTlMpg9562a4GScXWEbw31s9zs2rCXjpRag5s5bsxBCMPsGIMbDEo9KgvsENBtgZv80PBESoBagBgPUAtRggFqAGgxQC1Dj3oD3gDVz28IlzwjuE9B8Gjws+Dsd7u+fnBpbNHTDfQJG9IAiJ8mQTpbcJ2AZAzZzBSt8SbqzjAEqSj1AUpubWWN6/tDnkoCTa7n6q6rL3P5g1bkhCcjduLCTa0KdDPcJqDbg6fP/HO4TUCrs4qlvNJuewz5gJBigFqCmpr6m9oJZtZ9wnwAMUAtQc6XOpvQCesBkuv8vcFvI5DefcJ8ADFALUNNSb116gar2E+4TgAFqAQAAAAAAAAAAs/kArDBMRJUh6lIAAAAASUVORK5CYII=) 14 2,pointer}
+body[data-skin=win] :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),textarea,[contenteditable=true]){cursor:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAABmJLR0QA/wD/AP+gvaeTAAAArklEQVR4nO3ZMQ7DIBAEQBP5/18mFZGFSOzGWWFmKiRTrO7OFLBtrK20Ra21DjeUUq58n9UrHSDt2L1hh1vjfzTaBMxsb4svv/in82ffZ2UC2qI/zZ966veWnwAFSAdIU4B0gDQFSAdIU4B0gDQFSAdIU4B0gDQFSAdIU4B0gDQFSAdIO94Kj699O/2+2e8Il58AL0PpAGlXXobOXofvS/cHy08AAAAAAAAAACt4A6d0KUa9/sAxAAAAAElFTkSuQmCC) 8 18,text}
+body[data-skin=win] :is(button:disabled,[aria-disabled=true]){cursor:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAABmJLR0QA/wD/AP+gvaeTAAAA7UlEQVR4nO2a0QqDMAxF07H//+XuYWvItk67WtAk54BwH9Ig5JgHVQSgUV9XKm5n38DZFJM/p18kARhgchURqfUpQimlVxMODDD5zQAtCG4CBpjcNUALg5qAASZvGqAHgpmAASYPGaAHg5iAASb/ZYA2cG4CBpg8ZYA2cmoCBph8yABt6MwEDDB5iQHa2IkJ6Q24H21gJv2LptQlTcCA0cI26Y0dcckJ74EBewUDz7hr0hsw810g1Nvj9AZ87QCvk5wlvQG9r8Ojkw+xC9IbYHeAi4mtJr0BK6bu+s+S9AYAAAAAAAAAAAAAAEAeHqiPOVLViyUFAAAAAElFTkSuQmCC) 2 2,default}
 /* ---- book covers ---- */
 .projs{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important}
 .pj .cv.bkc{height:auto!important;padding:10px 10px 0!important;background:none!important;display:block;box-shadow:none!important}
@@ -522,6 +529,26 @@ body[data-skin=win] :is(button:disabled,[aria-disabled=true]){cursor:url(data:im
 .lv-shelf .pj{scroll-snap-align:start}
 
 @media(max-width:600px){.projs.lv-shelf{grid-auto-columns:112px}.lpg{display:none}}
+/* ---- explorer window ---- */
+.xwin{max-width:980px}
+.xwin .wdt svg{width:14px;height:14px}
+.xaddr{display:flex;align-items:center;gap:6px;padding:3px 6px 5px;font-size:12.5px;border-bottom:1px solid #808080;box-shadow:0 1px #fff}
+.xaddr>div{flex:1;display:flex;align-items:center;gap:5px;background:#fff;box-shadow:var(--n);padding:3px 6px;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.xaddr>div svg{width:16px;height:16px;flex:none}
+.xwin .trbar{margin:6px;max-width:none}
+.xgrid{margin:6px;background:#fff;box-shadow:var(--n);min-height:300px;padding:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:14px 8px;align-content:start}
+.xi{display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px 2px;min-height:0;background:none!important;box-shadow:none!important;border:0;border-radius:0;color:#000;text-align:center}
+.xi svg{width:40px;height:40px;flex:none}
+.xph{width:40px;height:40px;display:block;box-shadow:0 0 0 1px #000,0 0 0 3px #fff,0 0 0 4px #808080;overflow:hidden}
+.xph img{width:100%;height:100%;object-fit:cover;display:block}
+.xi b{font:13px/1.3 "Nanum Gothic";font-weight:400;padding:1px 3px;max-width:100%;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.xi small{font-size:11px;color:#606060;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xi:hover b,.xi:focus-visible b{background:#000080;color:#fff;outline:1px dotted #fff}
+.xi:focus-visible{outline:none}
+.xi:hover svg,.xi:focus-visible svg{filter:brightness(.75)}
+.xadd{opacity:.65}.xadd:hover{opacity:1}
+.xempty{grid-column:1/-1;color:#808080;text-align:center;margin-top:40px}
+@media(max-width:760px){.xgrid{grid-template-columns:repeat(auto-fill,minmax(84px,1fr));padding:10px}}
 /* ---- trash bar ---- */
 .trbar{max-width:var(--pw);margin:0 auto 10px;display:flex;align-items:center;gap:12px;padding:10px 12px;background:#ffffe1;box-shadow:inset -1px -1px #fff,inset 1px 1px #808080;font-size:13px}
 .trbar span{flex:1}
@@ -1402,7 +1429,8 @@ function renderMain(){
     if(n.kind==='doc'&&isCharDoc(n)&&n.chmode!=='text'){m.innerHTML=`<div class="papers">${eh(path(n),{char:'인물 카드',place:'장소 카드',note:'자료 메모',world:'설정 카드'}[sheetType(n)||'char'])}<article class="paper chp gpaper">${charSheet(n)}</article></div>`;wireChar(n)}
     else if(n.kind==='doc'){
       m.innerHTML=`<div class="papers">${eh(path(n),n.status?esc(n.status):'')}${isCharDoc(n)?`<div class="chsw"><button class="gh" data-chmode="card" type="button">카드로 보기</button></div>`:''}<article class="paper"><input class="dtitle" data-id="${esc(n.id)}" data-f="title" value="${esc(n.title)}" placeholder="제목" aria-label="문서 제목"><textarea class="ed grow" data-id="${esc(n.id)}" data-f="body" placeholder="여기서부터 쓰면 됩니다. 쓰는 대로 자동 저장돼요." spellcheck="${S.ui.spell!==false}">${esc(n.body)}</textarea></article></div>`;
-    }else if(isPlot(n)){m.innerHTML=`<div class="papers">${eh(path(n),'이야기 전체 지도')}<article class="paper gpaper">${plotBoard(n)}</article></div>`}
+    }else if(useExplorer(n)){m.innerHTML=`<div class="papers">${eh(path(n),'폴더')}<article class="paper gpaper">${explorerView(n)}</article></div>`}
+    else if(isPlot(n)){m.innerHTML=`<div class="papers">${eh(path(n),'이야기 전체 지도')}<article class="paper gpaper">${plotBoard(n)}</article></div>`}
     else if(isEpLog(n)){m.innerHTML=`<div class="papers">${eh(path(n),'자동으로 모아 보여요')}<article class="paper gpaper">${epLog(n)}</article></div>`}
     else{
       const items=[];walk(n.id,(k,d)=>items.push([k,d]));
@@ -1471,6 +1499,7 @@ document.addEventListener('input',e=>{
   const el=e.target;const f=el.dataset.f;
   if(el.dataset.g){const p=P();p.tgt=p.tgt||{};p.tgt[el.dataset.g]=+el.value||0;touch('projects',p);renderFoot();return}
   if(el.dataset.sn!==undefined){const pj=P();if(pj){pj.statNames=(pj.statNames||[]).slice();pj.statNames[+el.dataset.sn]=el.value;touch('projects',pj)}return}
+  if(el.dataset.fl!==undefined){const n=curCharNode();if(!n)return;const fl=plotFlow(n),x=fl[+el.dataset.fl];if(x){x[el.dataset.fk]=el.value;if(el.classList.contains('grow'))grow(el);charSave(n)}return}
   if(el.dataset.ev!==undefined||el.dataset.evd!==undefined){const n=curCharNode();if(!n)return;n.ch=n.ch||{};n.ch.ev=n.ch.ev&&n.ch.ev.length?n.ch.ev:[{t:'',ep:'',d:false}];if(el.dataset.evd!==undefined){const x=n.ch.ev[+el.dataset.evd];if(x){x.d=el.checked;el.closest('.pev').classList.toggle('dn',el.checked)}}else{const x=n.ch.ev[+el.dataset.ev]=n.ch.ev[+el.dataset.ev]||{t:'',ep:'',d:false};x[el.dataset.ek]=el.value}charSave(n);{const ev=n.ch.ev,tot=ev.filter(x=>(x.t||'').trim()).length,dn=ev.filter(x=>x.d&&(x.t||'').trim()).length,sp=$$('.plot .wnsb>span');if(sp[0])sp[0].textContent=`핵심 사건 ${tot}개`;if(sp[1])sp[1].textContent=`쓴 것 ${dn}/${tot}`}return}
   if(el.dataset.cf||el.dataset.cr!==undefined&&el.dataset.cr!==''){charInput(el);return}
   if(!f)return;
@@ -2031,9 +2060,11 @@ function shrinkImg(file){return new Promise((ok,no)=>{const fr=new FileReader();
 function wireChar(n){}
 $('#main').addEventListener('click',e=>{if(e.target.closest('[data-emptytrash]'))emptyTrash(true)});
 $('#main').addEventListener('click',async e=>{
-  const t=e.target.closest('[data-chmode],[data-chphoto],[data-chphdel],[data-chcol],[data-chaddrel],[data-chdel],[data-stat],[data-chtab],[data-snedit],[data-evadd],[data-evdel],[data-addpre]');if(!t)return;
+  const t=e.target.closest('[data-chmode],[data-chphoto],[data-chphdel],[data-chcol],[data-chaddrel],[data-chdel],[data-stat],[data-chtab],[data-snedit],[data-evadd],[data-evdel],[data-addpre],[data-fladd],[data-fldel]');if(!t)return;
   const n=N(S.cur.n);if(!n)return;
   if(t.dataset.addpre){const p=P(),r=root(p.id,'research');const f=mkNode(p,{parent:r.id,title:t.dataset.addpre,order:kids(r.id).length+1});resSort(r);S.open[r.id]=true;bumpProject();select(f.id);return}
+  if(t.hasAttribute('data-fladd')){const fl=plotFlow(n);fl.push({n:'',r:'',t:''});charSave(n);renderMain();setTimeout(()=>{const a=$$('.psn');a[a.length-1]?.focus()},30);return}
+  if(t.dataset.fldel!==undefined){const fl=plotFlow(n),i=+t.dataset.fldel,x=fl[i];if(x&&((x.t||'').trim()||(x.r||'').trim())&&!confirm(`「${x.n||(i+1)+'번'}」 칸을 지울까요? 적어 둔 내용도 같이 지워져요.`))return;fl.splice(i,1);charSave(n);renderMain();return}
   if(t.hasAttribute('data-evadd')){n.ch.ev=(n.ch.ev&&n.ch.ev.length?n.ch.ev:[{t:'',ep:'',d:false}]).concat([{t:'',ep:'',d:false}]);charSave(n);renderMain();setTimeout(()=>{const a=$$('[data-ek="t"]');a[a.length-1]?.focus()},30);return}
   if(t.dataset.evdel!==undefined){n.ch.ev=(n.ch.ev||[]).filter((_,j)=>j!==+t.dataset.evdel);charSave(n);renderMain();return}
   if(t.hasAttribute('data-snedit')){S.ui.editSN=!S.ui.editSN;saveLocal();renderMain();if(S.ui.editSN)setTimeout(()=>$('.wsn')?.focus(),30);return}
@@ -2101,16 +2132,18 @@ function worldSheet(n){
 /* ---------- plot board ---------- */
 function isPlot(n){return !!(n&&n.kind==='folder'&&!n.sys&&/^플롯\s*설계$/.test((n.title||'').trim())&&sysOf(n)==='research')}
 const PL_ST=[['s1','시작','인물과 상황 소개, 사건의 계기'],['s2','전개','갈등이 커지고 관계가 얽힘'],['s3','위기','가장 크게 무너지는 순간'],['s4','결말','갈등이 풀리고 인물이 변함']];
+function plotFlow(f){const c=f.ch=f.ch||{};if(!c.flow){c.flow=PL_ST.map(([k,l,ph])=>({n:l,r:c[k+'r']||'',t:c[k]||'',ph}))}return c.flow}
 function plotBoard(f){
   const p=P(),c=f.ch||{};const tA=(k,ph,cls)=>`<textarea class="grow ${cls||''}" data-cf="${k}" rows="1" placeholder="${esc(ph||'')}">${esc(c[k]||'')}</textarea>`;
   const ev=c.ev&&c.ev.length?c.ev:[{t:'',ep:'',d:false}];const done=ev.filter(x=>x.d&&(x.t||'').trim()).length,tot=ev.filter(x=>(x.t||'').trim()).length;
-  const stages=PL_ST.map(([k,l,ph],i)=>`<div class="pst"><div class="psh"><b>${i+1}</b>${l}</div><input data-cf="${k}r" value="${esc(c[k+'r']||'')}" placeholder="몇 화 ~ 몇 화" aria-label="${l} 화 범위">${tA(k,ph,'psx')}</div>${i<3?'<span class="parr" aria-hidden="true">▶</span>':''}`).join('');
+  const fl=plotFlow(f);
+  const stages=fl.map((x,i)=>`<div class="pst"><div class="psh"><b>${i+1}</b><input class="psn" data-fl="${i}" data-fk="n" value="${esc(x.n||'')}" placeholder="이름" aria-label="${i+1}번 흐름 이름">${fl.length>1?`<button type="button" class="psx0" data-fldel="${i}" aria-label="이 칸 지우기" title="이 칸 지우기">✕</button>`:''}</div><input data-fl="${i}" data-fk="r" value="${esc(x.r||'')}" placeholder="몇 화 ~ 몇 화" aria-label="화 범위"><textarea class="grow psx" rows="1" data-fl="${i}" data-fk="t" placeholder="${esc(x.ph||'이 구간에서 일어나는 일')}">${esc(x.t||'')}</textarea></div>`).join('')+`<button type="button" class="padd" data-fladd><span>＋</span>흐름 추가</button>`;
   const rows=ev.map((x,i)=>`<div class="pev ${x.d?'dn':''}"><input type="checkbox" data-evd="${i}" ${x.d?'checked':''} aria-label="썼음"><input data-ev="${i}" data-ek="t" value="${esc(x.t||'')}" placeholder="사건 (예: 둘이 처음 싸운다)"><input data-ev="${i}" data-ek="ep" value="${esc(x.ep||'')}" placeholder="예정 화"><button type="button" class="wbtn" data-evdel="${i}">삭제</button></div>`).join('');
   return `<div class="wnote plot"><div class="wdt"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 3h14v10H1z" fill="#fff"/><path d="M3 9h2v2H3zM7 6h2v5H7zM11 4h2v7h-2z" fill="#000080"/></svg><span>플롯 설계 - ${esc(p.title)}</span></div>
   <div class="pbody">
    <fieldset class="wgb"><legend>로그라인 · 이야기 전체를 한 문장으로</legend>${tA('logline','예) 누가, 무엇을 위해, 무엇과 부딪히는 이야기')}</fieldset>
    <fieldset class="wgb"><legend>정해 둔 결말</legend>${tA('ending','어디로 끝날지. 아직 몰라도 괜찮아요.')}</fieldset>
-   <fieldset class="wgb"><legend>큰 흐름</legend><div class="pflow">${stages}</div></fieldset>
+   <fieldset class="wgb"><legend>흐름</legend><div class="pflow">${stages}</div></fieldset>
    <fieldset class="wgb"><legend>핵심 사건 · 쓰면 체크</legend><div class="pevs">${rows}</div><button type="button" class="wbtn" data-evadd style="align-self:flex-start">사건 추가(<u>A</u>)</button></fieldset>
   </div>
   <div class="wnsb"><span>핵심 사건 ${tot}개</span><span>쓴 것 ${done}/${tot}</span><span class="sp"></span></div></div>`;
@@ -2144,6 +2177,38 @@ $('#cvAu').oninput=e=>{const p=covP();p.cover=p.cover||{};p.cover.au=e.target.va
 $('#cvPos').oninput=e=>{const p=covP();p.cover=p.cover||{};p.cover.pos=e.target.value;covSave()};
 $('#cvImg').onclick=()=>{const f=document.createElement('input');f.type='file';f.accept='image/*';f.onchange=async()=>{const file=f.files&&f.files[0];if(!file)return;try{const p=covP();p.cover=p.cover||{};p.cover.img=await shrinkImg(file);covSave()}catch(err){setStatus('사진을 넣지 못했어요',1)}};f.click()};
 $('#cvImgDel').onclick=()=>{const p=covP();if(p&&p.cover){delete p.cover.img;covSave()}};
+
+
+/* ---------- explorer view for non-manuscript folders ---------- */
+function useExplorer(n){return !!(n&&n.kind==='folder'&&!isPlot(n)&&!isEpLog(n)&&(n.sys==='research'||n.sys==='trash'||(!n.sys&&(sysOf(n)==='research'||sysOf(n)==='trash'))))}
+const XI={
+ folder:'<svg viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 8h10l2 2h14v17H3z" fill="#e8c34a"/><path d="M3 12h26v15H3z" fill="#f7dc6f"/><path d="M2 7h11v1H2zM2 8h1v20H2zM2 27h28v1H2zM29 10h1v18h-1zM13 8h1v1h-1zM14 9h16v1H14z" fill="#000"/><path d="M3 12h26v1H3z" fill="#fff8c8"/></svg>',
+ doc:'<svg viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true"><path d="M7 3h13l6 6v20H7z" fill="#fff"/><path d="M6 2h15v1H6zM6 3h1v27H6zM6 29h21v1H6zM26 9h1v20h-1zM20 3h1v6h6v1h-7z" fill="#000"/><path d="M21 4l4 4h-4z" fill="#c0c0c0"/><path d="M10 13h13v1H10zM10 16h13v1H10zM10 19h13v1H10zM10 22h9v1h-9z" fill="#000080"/></svg>',
+ char:'<svg viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 3h24v26H4z" fill="#fff"/><path d="M3 2h26v1H3zM3 3h1v27H3zM3 29h26v1H3zM28 3h1v27h-1z" fill="#000"/><path d="M4 3h24v4H4z" fill="#000080"/><path d="M12 10h8v2h2v6h-2v2h-8v-2h-2v-6h2z" fill="#808080"/><path d="M8 22h16v2h2v4H6v-4h2z" fill="#808080"/></svg>',
+ place:'<svg viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 5h24v22H4z" fill="#9fd0ff"/><path d="M3 4h26v1H3zM3 5h1v23H3zM3 27h26v1H3zM28 5h1v23h-1z" fill="#000"/><path d="M4 20l7-8 6 6 4-3 7 6v6H4z" fill="#1f8a70"/><path d="M21 8h3v3h-3z" fill="#ffd84a"/></svg>',
+ note:'<svg viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true"><path d="M6 3h20v26H6z" fill="#fff"/><path d="M5 2h22v1H5zM5 3h1v27H5zM5 29h22v1H5zM26 3h1v27h-1z" fill="#000"/><path d="M6 3h20v3H6z" fill="#1084d0"/><path d="M9 10h14v1H9zM9 13h14v1H9zM9 16h14v1H9zM9 19h10v1H9z" fill="#404040"/></svg>',
+ world:'<svg viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true"><path d="M11 3h10v2h4v2h2v4h2v10h-2v4h-2v2h-4v2H11v-2H7v-2H5v-4H3V11h2V7h2V5h4z" fill="#1084d0"/><path d="M10 7h6v3h3v4h-4v3h-3v5H9v-4H7v-5h3z" fill="#1f8a70"/><path d="M20 18h4v4h-3v3h-3v-4h2z" fill="#1f8a70"/></svg>',
+ plot:'<svg viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 5h26v22H3z" fill="#fff"/><path d="M2 4h28v1H2zM2 5h1v23H2zM2 27h28v1H2zM29 5h1v23h-1z" fill="#000"/><path d="M6 20h4v4H6zM12 15h4v9h-4zM18 11h4v13h-4zM24 8h3v16h-3z" fill="#000080"/></svg>',
+ log:'<svg viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 4h26v24H3z" fill="#fff"/><path d="M2 3h28v1H2zM2 4h1v25H2zM2 28h28v1H2zM29 4h1v25h-1z" fill="#000"/><path d="M3 4h26v4H3z" fill="#c0c0c0"/><path d="M3 12h26v1H3zM3 17h26v1H3zM3 22h26v1H3zM10 8h1v20h-1z" fill="#808080"/></svg>'
+};
+function xIcon(k){
+  if(k.kind==='folder'){if(isPlot(k))return XI.plot;if(isEpLog(k))return XI.log;return XI.folder}
+  const t=k.ch||isCharDoc(k)?sheetType(k):null;
+  if(t==='char'&&k.ch&&k.ch.photo)return `<span class="xph"><img src="${k.ch.photo}" alt=""></span>`;
+  return XI[t]||XI.doc;
+}
+function explorerView(f){
+  const list=kids(f.id),inTr=f.sys==='trash'||sysOf(f)==='trash';
+  const items=list.map(k=>{const sub=k.kind==='folder'?`${kids(k.id).length}개 항목`:(k.ch&&(k.ch.tagline||k.ch.sum)?k.ch.tagline||k.ch.sum:(k.syn||`${num(len(k.body))}자`));return `<button type="button" class="xi" data-xopen="${esc(k.id)}" title="${esc(k.title||'제목 없음')}">${xIcon(k)}<b>${esc(k.title||'제목 없음')}</b><small>${esc(String(sub).slice(0,40))}</small></button>`}).join('');
+  const add=inTr?'':`<button type="button" class="xi xadd" data-add="doc">${XI.doc}<b>새 문서</b><small>＋</small></button><button type="button" class="xi xadd" data-add="folder">${XI.folder}<b>새 폴더</b><small>＋</small></button>`;
+  return `<div class="wnote xwin"><div class="wdt">${f.sys==='trash'?'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4h10M6 4V2h4v2M4 4l1 10h6l1-10" fill="none" stroke="#fff" stroke-width="1.3"/></svg>':'<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 4h5l1 1h8v9H1z" fill="#f7dc6f"/></svg>'}<span>${esc(f.title||'폴더')}</span></div>
+   <div class="wnm"><span>파일(<u>F</u>)</span><span>편집(<u>E</u>)</span><span>보기(<u>V</u>)</span><span>도움말(<u>H</u>)</span></div>
+   <div class="xaddr"><span>주소(<u>D</u>)</span><div>${XI.folder}${esc(path(f).replace(/ › /g,'\\'))}</div></div>
+   ${f.sys==='research'?resBar():''}${f.sys==='trash'?`<div class="trbar"><span>휴지통에 ${trashCount()}개가 있어요. 문서를 누르면 되돌리거나 지울 수 있어요.</span><button class="btn" type="button" data-emptytrash ${trashCount()?'':'disabled'}>휴지통 비우기</button></div>`:''}
+   <div class="xgrid">${items}${add}${!items&&inTr?'<p class="xempty">비어 있어요.</p>':''}</div>
+   <div class="wnsb"><span>개체 ${list.length}개</span><span class="sp"></span></div></div>`;
+}
+$('#main').addEventListener('click',e=>{const b=e.target.closest('[data-xopen]');if(!b)return;const n=N(b.dataset.xopen);if(!n)return;S.open[n.parent]=true;S.view='doc';select(n.id)});
 
 /* ---------- start screen ---------- */
 function renderEmpty(){const a=$('#eAlt'),e=$('#eSt'),b=$('#eGh');if(!a)return;
