@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <script>
-(function(){var shown=0;function show(m){m=m+'\n['+navigator.userAgent+']';if(shown++>2)return;var d=document.createElement('div');d.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:99999;background:#b42318;color:#fff;font:13px/1.5 sans-serif;padding:10px 12px;border-radius:8px;white-space:pre-wrap';d.textContent='오류가 났어요 (이 화면을 캡처해서 보내 주세요)\n'+m;(document.body||document.documentElement).appendChild(d)}
-window.__jipilShow=show;window.addEventListener('error',function(e){if(e.error&&e.error.stack){show(e.error.name+': '+e.error.message+'\n'+e.error.stack);return}show((e.message||'')+' @'+(e.lineno||'')+':'+(e.colno||''))});
+(function(){var shown=0;function show(m){m=m+'\n['+navigator.userAgent+']';if(shown++>2)return;var d=document.createElement('div');d.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:99999;background:#b42318;color:#fff;font:13px/1.5 sans-serif;padding:10px 12px;border-radius:8px;white-space:pre-wrap';d.textContent='오류가 났어요 (이 화면을 캡처해서 보내 주세요)\n'+m;d.onclick=function(){d.remove()};(document.body||document.documentElement).appendChild(d)}
+window.__jipilShow=show;window.addEventListener('error',function(e){if(!e.error&&!e.lineno&&/^Script error\.?$/i.test(e.message||''))return;if(e.error&&e.error.stack){show(e.error.name+': '+e.error.message+'\n'+e.error.stack);return}show((e.message||'')+' @'+(e.lineno||'')+':'+(e.colno||''))});
 window.addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name==='AbortError')return;})})();
 </script>
 
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>나의 집필실</title>
+<title>C:\원고</title>
+<meta name="apple-mobile-web-app-title" content="C:\원고">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#ededed">
@@ -65,7 +66,7 @@ body[data-skin=dark]{--ld0:#141518;--ld1:#1b1c20;--ld2:#1e1f23;--ld3:#e6e4df;--l
 @media(max-width:900px){.top{gap:2px;padding:6px}.top .lbl,.top .sep{display:none}.top .i{padding:0 8px}.srch{order:9;flex:1 1 100%;margin-top:4px}#st{order:10;font-size:11px;margin:4px 0 0 4px}.top .sp{display:none}}
 </style>
 <div class="app">
-<div id="wt"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 2.5c2-1 4-1 6 .5 2-1.5 4-1.5 6-.5V12c-2-1-4-1-6 .5-2-1.5-4-1.5-6-.5z" fill="#fff" stroke="#000"/></svg><span id="wtt">나의 집필실</span><span class="wb" aria-hidden="true"><span>_</span><span>□</span><span style="margin-left:2px">✕</span></span></div>
+<div id="wt"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 2.5c2-1 4-1 6 .5 2-1.5 4-1.5 6-.5V12c-2-1-4-1-6 .5-2-1.5-4-1.5-6-.5z" fill="#fff" stroke="#000"/></svg><span id="wtt">C:\원고</span><span class="wb"><button type="button" id="wtMin" title="홈으로" aria-label="홈으로">_</button><button type="button" id="wtMax" title="바인더·인스펙터 숨기기/보이기" aria-label="화면 넓게">□</button><button type="button" id="wtX" style="margin-left:2px" title="홈으로 나가기" aria-label="홈으로 나가기">✕</button></span></div>
 <nav id="mbar" aria-label="메뉴">
   <div class="mm"><button class="mt" type="button" aria-haspopup="true" aria-expanded="false">파일(<u>F</u>)</button><div class="md" role="menu"><button role="menuitem" data-act="home">홈 화면</button><button role="menuitem" data-act="newW">새 작품…</button><button role="menuitem" data-act="projB">서재 열기…</button><hr><button role="menuitem" data-act="expB">원고 내보내기…</button><button role="menuitem" data-act="setB">백업 · 설정…</button></div></div>
   <div class="mm"><button class="mt" type="button" aria-haspopup="true" aria-expanded="false">보기(<u>V</u>)</button><div class="md" role="menu"><button role="menuitem" data-vv="doc">문서</button><button role="menuitem" data-vv="cork">코르크보드</button><button role="menuitem" data-vv="ol">아웃라이너</button><hr><button role="menuitem" data-act="readB">책처럼 읽기</button><button role="menuitem" data-act="compB">집중 모드</button><hr><button role="menuitem" data-act="bB">바인더 보이기 · 숨기기</button><button role="menuitem" data-act="iB">인스펙터 보이기 · 숨기기</button></div></div>
@@ -294,11 +295,11 @@ body.comp .papers{padding-top:6vh}
 body.comp #compX,body.comp #compC{display:block}
 </style>
 <div id="empty"><div class="in">
-  <div class="wtl"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 2.5c2-1 4-1 6 .5 2-1.5 4-1.5 6-.5V12c-2-1-4-1-6 .5-2-1.5-4-1.5-6-.5z" fill="#fff" stroke="#000"/></svg>나의 집필실에 오신 걸 환영해요<span class="wb" aria-hidden="true"><span>✕</span></span></div>
+  <div class="wtl"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 2.5c2-1 4-1 6 .5 2-1.5 4-1.5 6-.5V12c-2-1-4-1-6 .5-2-1.5-4-1.5-6-.5z" fill="#fff" stroke="#000"/></svg>C:\원고에 오신 걸 환영해요<span class="wb" aria-hidden="true"><span>✕</span></span></div>
   <div class="eg">
     <div class="side" aria-hidden="true">
       <svg viewBox="0 0 64 64"><path d="M6 14c9-4 18-4 26 2 8-6 17-6 26-2v38c-9-4-18-4-26 2-8-6-17-6-26-2z" fill="#fffdf7" stroke="#000" stroke-width="2"/><path d="M32 16v38" stroke="#000" stroke-width="2"/><path d="M11 24h15M11 30h15M11 36h12M38 24h15M38 30h10" stroke="#000080" stroke-width="2"/></svg>
-      <span>나의 <br>집필실</span>
+      <span class="cw"><i>C:\</i>원고<em>_</em></span>
     </div>
     <div class="emain">
       <h1>새 원고를 시작해 볼까요</h1>
@@ -322,7 +323,7 @@ body.comp #compX,body.comp #compC{display:block}
     <button class="dki" type="button" data-hact="exp"><svg viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 4h22l3 3v21H4z" fill="#1b3fa0"/><path d="M3 3h24v1H3zM3 4h1v25H3zM3 28h27v1H3zM29 7h1v21h-1zM26 4h1v1h1v1h1v1h-3z" fill="#000"/><path d="M9 4h13v9H9z" fill="#c0c0c0"/><path d="M17 5h3v7h-3z" fill="#1b3fa0"/><path d="M7 17h18v11H7z" fill="#fff"/><path d="M9 20h14v1H9zM9 23h14v1H9z" fill="#808080"/></svg><span>내보내기</span></button>
   </div>
   <div class="hw">
-    <div class="wtl"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 2.5c2-1 4-1 6 .5 2-1.5 4-1.5 6-.5V12c-2-1-4-1-6 .5-2-1.5-4-1.5-6-.5z" fill="#fff" stroke="#000"/></svg>나의 집필실 - 홈<span class="wb"><button type="button" tabindex="-1" aria-hidden="true">_</button><button type="button" tabindex="-1" aria-hidden="true">□</button><button type="button" id="hX" aria-label="홈 닫기">✕</button></span></div>
+    <div class="wtl"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 2.5c2-1 4-1 6 .5 2-1.5 4-1.5 6-.5V12c-2-1-4-1-6 .5-2-1.5-4-1.5-6-.5z" fill="#fff" stroke="#000"/></svg>C:\원고 - 홈<span class="wb"><button type="button" tabindex="-1" aria-hidden="true">_</button><button type="button" tabindex="-1" aria-hidden="true">□</button><button type="button" id="hX" aria-label="홈 닫기">✕</button></span></div>
     <div class="hbody">
       <div class="hhd"><svg viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true"><path d="M5 4h19v24H5z" fill="#1b3fa0"/><path d="M7 4h17v22H7z" fill="#2d5ad8"/><path d="M24 6h3v22H8v-2h16z" fill="#f4f0e0"/><path d="M5 28h22v1H5z" fill="#000"/><path d="M4 4h1v25H4zM24 4h1v22h-1z" fill="#000"/><path d="M10 9h11v5H10z" fill="#f4f0e0"/><path d="M11 10h9v1h-9zM11 12h6v1h-6z" fill="#1b3fa0"/></svg><div><p class="hdt" id="hDate"></p><h1>오늘도 이어서 써 볼까요</h1></div></div>
       <fieldset class="hgb"><legend>이어 쓰기</legend><div class="hcont" id="hCont"></div></fieldset>
@@ -335,7 +336,7 @@ body.comp #compX,body.comp #compC{display:block}
   <div class="tb">
     <button type="button" class="tbs" id="hStart" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true"><path d="M5 4h19v24H5z" fill="#1b3fa0"/><path d="M7 4h17v22H7z" fill="#2d5ad8"/><path d="M24 6h3v22H8v-2h16z" fill="#f4f0e0"/><path d="M5 28h22v1H5z" fill="#000"/><path d="M4 4h1v25H4zM24 4h1v22h-1z" fill="#000"/><path d="M10 9h11v5H10z" fill="#f4f0e0"/><path d="M11 10h9v1h-9zM11 12h6v1h-6z" fill="#1b3fa0"/></svg><b>시작</b></button>
     <div class="sm" id="hSm" role="menu">
-      <div class="smside"><b>집필실</b><span>98</span></div>
+      <div class="smside"><span>C:\</span><b>원고</b></div>
       <div class="smi">
         <button role="menuitem" type="button" data-hact="go"><svg viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true"><path d="M7 3h13l6 6v20H7z" fill="#fff"/><path d="M6 2h15v1H6zM6 3h1v27H6zM6 29h21v1H6zM26 9h1v20h-1zM20 3h1v6h6v1h-7z" fill="#000"/><path d="M21 4l4 4h-4z" fill="#c0c0c0"/><path d="M10 13h13v1H10zM10 16h13v1H10zM10 19h13v1H10zM10 22h9v1h-9z" fill="#000080"/></svg><span>이어 쓰기(<u>C</u>)</span></button>
         <button role="menuitem" type="button" data-hact="new"><svg viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true"><path d="M5 4h19v24H5z" fill="#1b3fa0"/><path d="M7 4h17v22H7z" fill="#2d5ad8"/><path d="M24 6h3v22H8v-2h16z" fill="#f4f0e0"/><path d="M5 28h22v1H5z" fill="#000"/><path d="M4 4h1v25H4zM24 4h1v22h-1z" fill="#000"/><path d="M10 9h11v5H10z" fill="#f4f0e0"/><path d="M11 10h9v1h-9zM11 12h6v1h-6z" fill="#1b3fa0"/></svg><span>새 작품(<u>N</u>)…</span></button>
@@ -346,7 +347,7 @@ body.comp #compX,body.comp #compC{display:block}
       </div>
     </div>
     <span class="tbsep"></span>
-    <button type="button" class="tbt on" tabindex="-1"><svg viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true"><path d="M5 4h19v24H5z" fill="#1b3fa0"/><path d="M7 4h17v22H7z" fill="#2d5ad8"/><path d="M24 6h3v22H8v-2h16z" fill="#f4f0e0"/><path d="M5 28h22v1H5z" fill="#000"/><path d="M4 4h1v25H4zM24 4h1v22h-1z" fill="#000"/><path d="M10 9h11v5H10z" fill="#f4f0e0"/><path d="M11 10h9v1h-9zM11 12h6v1h-6z" fill="#1b3fa0"/></svg><span>나의 집필실 - 홈</span></button>
+    <button type="button" class="tbt on" id="hTask"><svg viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true"><path d="M5 4h19v24H5z" fill="#1b3fa0"/><path d="M7 4h17v22H7z" fill="#2d5ad8"/><path d="M24 6h3v22H8v-2h16z" fill="#f4f0e0"/><path d="M5 28h22v1H5z" fill="#000"/><path d="M4 4h1v25H4zM24 4h1v22h-1z" fill="#000"/><path d="M10 9h11v5H10z" fill="#f4f0e0"/><path d="M11 10h9v1h-9zM11 12h6v1h-6z" fill="#1b3fa0"/></svg><span>C:\원고 - 홈</span></button>
     <span class="tray"><i id="hTraySync" title=""></i><span id="hClock"></span></span>
   </div>
 </div>
@@ -644,6 +645,10 @@ body[data-skin=win] .app{margin:6px;height:calc(100dvh - 12px)}
 body.nop #mbar,body.comp #mbar,body.comp #wt{display:none!important}
 body[data-skin=win] #compX{background:#c0c0c0;color:#000;box-shadow:var(--o);border-radius:0;top:16px;right:18px;min-height:28px;padding:0 12px}
 /* ---- home: win98 desktop ---- */
+.cw i{font-style:normal;font-family:"Courier New",Courier,monospace;font-weight:700;margin-right:2px}
+.cw em{font-style:normal;font-family:"Courier New",monospace;animation:cwb 1s steps(1) infinite}
+@keyframes cwb{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.cw em{animation:none}}
 body.home #mbar,body.home #mnav{display:none!important}
 body #home{position:fixed;inset:0;z-index:20;overflow:auto;display:none;place-items:center;padding:16px 16px 46px;background:#008080;font-family:"Nanum Gothic",sans-serif;color:#000}
 body.home:not(.nop) #home{display:grid}
@@ -700,7 +705,8 @@ body.home:not(.nop) #home{display:grid}
 #home .tbs b{font-weight:800}
 #home .tbs[aria-expanded=true]{box-shadow:var(--n)}
 #home .tbsep{width:2px;height:24px;box-shadow:inset 1px 0 #808080,inset -1px 0 #fff;margin:0 2px}
-#home .tbt{width:min(200px,40vw);justify-content:flex-start;box-shadow:var(--n)!important;background:repeating-conic-gradient(#fff 0 25%,#c0c0c0 0 50%) 0 0/2px 2px!important;font-weight:700}
+#home .tbt{width:min(200px,40vw);justify-content:flex-start;box-shadow:var(--o);font-weight:700}
+#home .tbt.on{box-shadow:var(--n)!important;background:repeating-conic-gradient(#fff 0 25%,#c0c0c0 0 50%) 0 0/2px 2px!important}
 #home .tbt span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #home .tray{margin-left:auto;height:28px;display:flex;align-items:center;gap:8px;padding:0 10px;box-shadow:inset 1px 1px #808080,inset -1px -1px #fff;font-size:12.5px}
 #home .tray i{width:10px;height:10px;background:#808080;box-shadow:inset -1px -1px #000,inset 1px 1px #fff}
@@ -709,7 +715,7 @@ body.home:not(.nop) #home{display:grid}
 #home .sm.open{display:flex}
 #home .smside{width:30px;background:linear-gradient(0deg,#000080,#1084d0);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;padding:8px 0;font:800 16px/1.05 "Nanum Gothic"}
 #home .smside b,#home .smside span{writing-mode:vertical-rl;text-orientation:upright}
-#home .smside span{text-combine-upright:all;font-size:14px}
+#home .smside span{text-combine-upright:all;font:700 13px "Courier New",monospace}
 #home .smside span{font-weight:400;color:#c8d8ff}
 #home .smside b{font-weight:800}
 #home .smi{flex:1;display:flex;flex-direction:column;padding-left:2px}
@@ -728,7 +734,10 @@ body:not([data-skin=win]) #home{--o:inset -1px -1px #0a0a0a,inset 1px 1px #fff,i
 #wt svg{width:14px;height:14px}
 #wt #wtt{overflow:hidden;text-overflow:ellipsis}
 #wt .wb{margin-left:auto;display:flex;gap:2px}
-#wt .wb span{width:16px;height:14px;background:#c0c0c0;box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #fff,inset -2px -2px #808080,inset 2px 2px #dfdfdf;color:#000;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center}
+#wt .wb button:active{box-shadow:inset -1px -1px #fff,inset 1px 1px #808080,inset -2px -2px #dfdfdf,inset 2px 2px #0a0a0a}
+#home.wclosed .hw{display:none}
+@media(max-width:760px){#home.wclosed .tbt{display:flex!important}}
+#wt .wb button{min-height:0;padding:0;border:0;border-radius:0;cursor:pointer;width:16px;height:14px;background:#c0c0c0;box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #fff,inset -2px -2px #808080,inset 2px 2px #dfdfdf;color:#000;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center}
 body[data-skin=win]{color-scheme:light;--o:inset -1px -1px #0a0a0a,inset 1px 1px #fff,inset -2px -2px #808080,inset 2px 2px #dfdfdf;--n:inset -1px -1px #fff,inset 1px 1px #808080,inset -2px -2px #dfdfdf,inset 2px 2px #0a0a0a;--bg:#c0c0c0;--bar:#c0c0c0;--paper:#fff;--side:#fff;--sel:#000080;--note:#ffffe1;--fold:#7a5a00;--line:#808080;--hd:#c0c0c0;--ink:#000;--mute:#3a3a3a;--card:#fff;--accs:#c0c0c0;--acc:#000080;background:#008080;font-family:"Nanum Gothic","IBM Plex Sans KR",sans-serif;font-size:13px}
 body[data-skin=win] *{border-radius:0!important}
 body[data-skin=win] input[type=range],body[data-skin=win] input[type=checkbox],body[data-skin=win] input[type=radio]{accent-color:#000080}
@@ -1136,7 +1145,7 @@ function ensureCur(){
 function renderAll(){ensureCur();document.body.classList.toggle('nop',!P());if(!P())try{renderEmpty()}catch(e){}renderTop();renderBinder();renderMain();renderInsp();renderFoot();try{renderHome()}catch(e){}}
 function renderTop(){
   const p=P();$('#pdot').style.background=p?p.color:'#888';$('#ptitle').textContent=p?p.title:'서재';
-  {const cn=N(S.cur.n);$('#wtt').textContent='나의 집필실'+(p?` - [${p.title}${cn&&!cn.sys?' : '+(cn.title||'제목 없음'):''}]`:'');}
+  {const cn=N(S.cur.n);$('#wtt').textContent='C:\\원고'+(p?` - [${p.title}${cn&&!cn.sys?' : '+(cn.title||'제목 없음'):''}]`:'');}
   $$('.seg button').forEach(b=>{b.classList.toggle('on',b.dataset.v===S.view);b.setAttribute('aria-selected',b.dataset.v===S.view)});
   document.body.classList.toggle('nob',!S.ui.bin);document.body.classList.toggle('noi',!S.ui.insp);
   $('#bB').classList.toggle('on',false);$('#iB').classList.toggle('on',false);
@@ -1628,9 +1637,12 @@ $('#home').addEventListener('click',e=>{const b=e.target.closest('[data-hact]');
   closeHome();
   if(a==='lib')$('#projB').click();else if(a==='set')$('#setB').click();else if(a==='exp')$('#expB').click();
 });
-function openHome(){document.body.classList.add('home');renderHome();setTimeout(()=>$('#hGo')?.focus(),30)}
+function openHome(){document.body.classList.add('home');$('#home').classList.remove('wclosed');$('#hTask').classList.add('on');renderHome();setTimeout(()=>$('#hGo')?.focus(),30)}
 function closeHome(){document.body.classList.remove('home');if(S.view==='doc'&&!mob())setTimeout(()=>$('#main .ed')?.focus(),30)}
-$('#hX').onclick=closeHome;
+$('#hX').onclick=()=>{$('#home').classList.add('wclosed');$('#hTask').classList.remove('on')};
+$('#hTask').onclick=()=>{const h=$('#home'),c=h.classList.toggle('wclosed');$('#hTask').classList.toggle('on',!c)};
+$('#wtX').onclick=()=>openHome();$('#wtMin').onclick=()=>openHome();
+$('#wtMax').onclick=()=>{const w=S.ui.bin||S.ui.insp;S.ui.bin=!w;S.ui.insp=!w;saveLocal();applyUI();renderAll()};
 $('#hList').addEventListener('click',e=>{const b=e.target.closest('[data-hp]');if(!b)return;const id=b.dataset.hp;
   if(id!==S.cur.p){const ld=latestDoc(id);S.cur={p:id,n:ld?.id||null};S.view='doc';focusId=null;q='';$('#q').value='';saveLocal();renderAll()}
   closeHome()});

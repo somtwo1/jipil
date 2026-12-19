@@ -1,6 +1,6 @@
 {
-  "name": "나의 집필실",
-  "short_name": "집필실",
+  "name": "C:\\원고",
+  "short_name": "C:\\원고",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
